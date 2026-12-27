@@ -1,0 +1,6 @@
+data/
+data_smoke/
+runs/
+__pycache__/
+*.pt
+*.onnx

@@ -1,0 +1,11 @@
+torch>=2.4
+torchvision
+onnx
+onnxruntime
+onnxconverter-common
+numpy
+pillow
+pyyaml
+psutil
+lpips
+transformers

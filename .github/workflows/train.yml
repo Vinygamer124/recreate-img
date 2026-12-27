@@ -1,0 +1,35 @@
+# Cần self-hosted runner có GPU (nhãn: gpu). Runner miễn phí của GitHub không có GPU.
+# Mỗi lần chạy = 1 vòng 320 phút; chưa đạt thì tự gọi vòng tiếp theo.
+name: train
+on: workflow_dispatch
+permissions: {contents: read, actions: write}
+concurrency: train
+jobs:
+  cycle:
+    runs-on: [self-hosted, gpu]
+    timeout-minutes: 1440   # gồm cả lần đầu tải dữ liệu
+    steps:
+      - uses: actions/checkout@v4
+        with: {clean: false}   # giữ data/ và runs/ giữa các vòng
+      - run: pip install -r requirements.txt
+      - run: python scripts/prepare_data.py --download --depth
+      - id: train
+        run: |
+          code=0; python -m recreate.train || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code = 0 ] || [ $code = 10 ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ github.run_number }}
+          path: |
+            runs/main/reports/
+            runs/main/status.json
+      - if: steps.train.outputs.code == '0'
+        run: python -m recreate.export && python -m recreate.bench
+      - if: steps.train.outputs.code == '0'
+        uses: actions/upload-artifact@v4
+        with: {name: onnx, path: runs/main/export/}
+      - if: steps.train.outputs.code == '10'
+        run: gh workflow run train.yml --ref "${{ github.ref_name }}"
+        env: {GH_TOKEN: "${{ github.token }}"}

@@ -1,0 +1,23 @@
+run_dir: runs/main
+data: {train_dir: data/train, test_dir: data/test, depth_dir: data/depth, require_depth: true}
+model: {width: 32, enc: [2, 2, 4], mid: 8, dec: [2, 2, 2]}
+train:
+  cycle_minutes: 320
+  batch: 8          # giảm nếu GPU hết bộ nhớ
+  patch: 256
+  test_size: 512
+  workers: 8
+  lr: 0.0003
+  warmup_steps: 1000
+  ema: 0.999
+  save_minutes: 10
+  max_cycles: 30
+  patience_cycles: 4
+use_lpips: true
+loss: {pixel: 1.0, edge: 0.5, frequency: 0.1, structure: 0.5, perceptual: 0.1}
+targets:            # "đạt độ chính xác" = tất cả cùng thoả trên tập test
+  psnr: 30.0
+  ssim: 0.90
+  lpips: 0.12
+  identity_psnr: 38.0
+  detail_ratio: [0.90, 1.10]

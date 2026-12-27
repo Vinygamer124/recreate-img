@@ -1,0 +1,7 @@
+run_dir: runs/smoke
+data: {train_dir: data_smoke/train, test_dir: data_smoke/test, depth_dir: data_smoke/depth, require_depth: false}
+model: {width: 8, enc: [1, 1], mid: 1, dec: [1, 1]}
+train: {cycle_minutes: 0.5, batch: 2, patch: 64, test_size: 128, workers: 0, lr: 0.001, warmup_steps: 5, ema: 0.99, save_minutes: 0.2, max_cycles: 3, patience_cycles: 4}
+use_lpips: false
+loss: {pixel: 1.0, edge: 0.5, frequency: 0.1, structure: 0.5, perceptual: 0.0}
+targets: {psnr: 30.0, ssim: 0.90, lpips: 0.12, identity_psnr: 38.0, detail_ratio: [0.90, 1.10]}
