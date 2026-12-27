@@ -1,0 +1,8 @@
+# Demo trên CPU: chỉ để xem quy trình, chất lượng KHÔNG dùng được. Không học xoá phông (không có depth).
+run_dir: runs/demo
+data: {train_dir: data/train, test_dir: data/test, depth_dir: data/depth, require_depth: false}
+model: {width: 32, enc: [2, 2, 4], mid: 8, dec: [2, 2, 2]}
+train: {cycle_minutes: 30, batch: 2, patch: 128, test_size: 256, workers: 2, lr: 0.0003, warmup_steps: 50, ema: 0.99, save_minutes: 5, max_cycles: 1, patience_cycles: 4}
+use_lpips: false
+loss: {pixel: 1.0, edge: 0.5, frequency: 0.1, structure: 0.5, perceptual: 0.0}
+targets: {psnr: 30.0, ssim: 0.90, lpips: 0.12, identity_psnr: 38.0, detail_ratio: [0.90, 1.10]}

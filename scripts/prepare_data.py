@@ -18,13 +18,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="data")
     ap.add_argument("--download", action="store_true", help="tải DIV2K (~3.7GB)")
+    ap.add_argument("--small", action="store_true", help="chỉ tải tập valid 100 ảnh (demo)")
     ap.add_argument("--depth", action="store_true", help="tạo depth map bằng Depth Anything V2 Small")
     ap.add_argument("--min-side", type=int, default=720)
     ap.add_argument("--test", type=int, default=50)
     a = ap.parse_args()
     root = Path(a.root); raw = root / "raw"; raw.mkdir(parents=True, exist_ok=True)
     if a.download:
-        for url in URLS:
+        for url in URLS[1:] if a.small else URLS:
             z = root / url.rsplit("/", 1)[1]
             if not z.with_suffix(".done").exists():
                 subprocess.run(["curl", "-fL", "--retry", "5", "-C", "-", "-o", str(z), url], check=True)

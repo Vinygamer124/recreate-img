@@ -1,0 +1,28 @@
+# Bấm tay: Actions -> demo-cpu -> Run workflow. Train 30 phút trên CPU, lấy báo cáo + ONNX.
+name: demo-cpu
+on: workflow_dispatch
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python scripts/prepare_data.py --download --small --test 10
+      - name: Train
+        run: |
+          code=0; python -m recreate.train --config configs/demo_cpu.yaml || code=$?
+          # 10 = chưa đạt, 20 = hết số vòng: đều bình thường với bản demo
+          [ $code = 0 ] || [ $code = 10 ] || [ $code = 20 ]
+      - run: |
+          python -m recreate.export --config configs/demo_cpu.yaml
+          python -m recreate.bench --config configs/demo_cpu.yaml --res 540
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-report-onnx
+          path: |
+            runs/demo/reports/
+            runs/demo/export/

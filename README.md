@@ -17,6 +17,10 @@ OWN_DATA=1 ./run.sh   # chỉ dùng ảnh của bạn trong data/raw/
 - Dừng khi đạt mọi ngưỡng trong `configs/default.yaml`, hoặc khi 4 vòng không tiến bộ / đủ 30 vòng.
 - GitHub Actions: `.github/workflows/train.yml` (cần self-hosted runner có GPU).
 
+## Demo trên GitHub (CPU)
+
+Actions → `demo-cpu` → Run workflow. Train 30 phút trên 90 ảnh DIV2K, tải artifact `demo-report-onnx`. Chỉ để xem quy trình: chất lượng chưa dùng được và không học xoá phông.
+
 ## Tùy chọn
 
 | Tùy chọn | Giá trị |
